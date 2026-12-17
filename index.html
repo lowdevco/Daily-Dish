@@ -1,47 +1,329 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f5">
-  <title>Daily Dish — Recipes</title>
-  <link rel="icon" href="assets/icons/favicon.png">
-  <link rel="stylesheet" href="assets/style/style.css">
-  <script defer src="assets/recipes/collection.js"></script>
-  <script defer src="assets/script/script.js"></script>
-</head>
-<body>
-  <header class="masthead">
-    <div class="wrap bar flex items-center justify-between gap-4">
-      <a class="brand" href="./" aria-label="Daily Dish home"><span class="brand-mark" aria-hidden="true"><span></span></span>Daily Dish<span class="brand-dot">.</span></a>
-      <div class="header-tools flex items-center gap-3">
-        <form id="search" role="search"><button aria-label="Search recipes" class="search-icon"></button><input type="search" id="query" aria-label="Recipe name" placeholder="Search recipes…"></form>
-        <button id="theme" class="circle" aria-label="Dark mode" aria-pressed="false">◐</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf9f5" />
+    <title>Daily Dish — Recipes</title>
+    <link rel="icon" type="image/webp" href="assets/icons/favicon.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="assets/style/style.css?v=4" />
+    <script defer src="assets/recipes/collection.js?v=4"></script>
+    <script defer src="assets/script/script.js?v=4"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap bar flex items-center justify-between gap-4">
+        <a class="brand" href="./" aria-label="Daily Dish home"
+          ><span class="brand-mark" aria-hidden="true"><span></span></span>Daily
+          Dish<span class="brand-dot">.</span></a
+        >
+        <div class="header-tools flex items-center gap-3">
+          <form id="search" role="search">
+            <button
+              type="submit"
+              aria-label="Search recipes"
+              class="search-icon"
+            ></button
+            ><input
+              type="search"
+              id="query"
+              aria-label="Recipe name"
+              placeholder="Search recipes…"
+            /><button
+              type="button"
+              id="clear-search"
+              class="clear-search"
+              aria-label="Clear search"
+              hidden
+            >
+              ×</button
+            ><kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </form>
+          <button
+            id="theme"
+            class="circle"
+            aria-label="Dark mode"
+            aria-pressed="false"
+          >
+            ◐
+          </button>
+        </div>
       </div>
-    </div>
-  </header>
-  <main class="wrap">
-    <section class="feature" aria-labelledby="featured-title">
-      <div class="feature-copy">
-        <p class="eyebrow feature-label">Featured recipe</p>
-        <h1 id="featured-title">Spicy arrabbiata<br><em>penne.</em></h1>
-        <p class="description">A Roman classic with ripe tomatoes, garlic and a generous pinch of chilli.</p>
-        <button id="featured" class="primary">View recipe <span aria-hidden="true">↗</span></button>
+    </header>
+    <main class="wrap">
+      <section class="feature" aria-labelledby="featured-title">
+        <div class="feature-copy">
+          <p class="eyebrow feature-label">Featured recipe</p>
+          <h1 id="featured-title">Spicy arrabbiata<br /><em>penne.</em></h1>
+          <p class="description">
+            A Roman classic with ripe tomatoes, garlic and a generous pinch of
+            chilli.
+          </p>
+          <div class="feature-actions">
+            <button type="button" id="featured" class="primary">
+              View recipe <span aria-hidden="true">↗</span>
+            </button>
+            <button type="button" id="shuffle-featured" class="secondary-pill">
+              Surprise me <span class="spin-icon" aria-hidden="true">↻</span>
+            </button>
+          </div>
+        </div>
+        <div class="feature-stage">
+          <img
+            class="feature-photo"
+            src="assets/recipes/52771.webp"
+            alt="Penne tossed in tomato sauce with fresh basil"
+          />
+          <span class="feature-float-pill" id="featured-pill"
+            >Vegetarian · Italian</span
+          >
+        </div>
+      </section>
+      <section id="recipes" aria-labelledby="section-title">
+        <div
+          class="section-head flex flex-wrap items-center justify-between gap-3"
+        >
+          <h2 id="section-title">Recipe collection</h2>
+          <div class="custom-select" id="cuisine-select">
+            <button
+              type="button"
+              id="cuisine"
+              class="select-trigger"
+              aria-label="Filter by cuisine"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="cuisine-menu"
+            >
+              <span class="select-label">All cuisines</span>
+              <svg
+                class="select-chevron"
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 6l4 4 4-4"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div id="cuisine-menu" class="select-menu" hidden>
+              <div class="select-search-wrap">
+                <input
+                  type="search"
+                  id="cuisine-search"
+                  class="select-search"
+                  placeholder="Filter cuisines…"
+                  aria-label="Filter cuisines"
+                />
+              </div>
+              <div
+                id="cuisine-options"
+                class="select-options"
+                role="listbox"
+                aria-label="Filter by cuisine"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="Explore modes">
+          <button
+            type="button"
+            role="tab"
+            id="tab-browse"
+            class="mode-tab"
+            data-mode="browse"
+            aria-selected="true"
+          >
+            Collection
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-fridge"
+            class="mode-tab"
+            data-mode="fridge"
+            aria-selected="false"
+          >
+            In my fridge
+            <span id="fridge-count" class="tab-count" hidden>0</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-az"
+            class="mode-tab"
+            data-mode="az"
+            aria-selected="false"
+          >
+            A–Z index
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-categories"
+            class="mode-tab"
+            data-mode="categories"
+            aria-selected="false"
+          >
+            Categories
+          </button>
+        </div>
+
+        <div
+          class="chips flex gap-2"
+          id="filters"
+          aria-label="Recipe categories"
+        ></div>
+
+        <div id="fridge-panel" class="fridge-panel" hidden>
+          <div class="fridge-head">
+            <div>
+              <p class="eyebrow">Pantry matcher</p>
+              <h3>Cook with what’s in your fridge</h3>
+            </div>
+            <div class="fridge-controls">
+              <div class="match-toggle" role="group" aria-label="Match mode">
+                <button
+                  type="button"
+                  id="match-best"
+                  class="match-btn"
+                  aria-pressed="true"
+                >
+                  Best match
+                </button>
+                <button
+                  type="button"
+                  id="match-exact"
+                  class="match-btn"
+                  aria-pressed="false"
+                >
+                  Exact match
+                </button>
+              </div>
+              <button type="button" id="fridge-clear" class="copy-btn" hidden>
+                Clear fridge
+              </button>
+            </div>
+          </div>
+          <div class="fridge-input-wrap">
+            <div class="fridge-search-box">
+              <input
+                type="text"
+                id="fridge-input"
+                placeholder="Add an ingredient (e.g. chicken, garlic, eggs)…"
+                aria-label="Add fridge ingredient"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="fridge-suggestions"
+                autocomplete="off"
+              />
+              <button type="button" id="fridge-add" class="fridge-add-btn">
+                Add
+              </button>
+            </div>
+            <ul
+              id="fridge-suggestions"
+              class="fridge-suggestions"
+              role="listbox"
+              aria-label="Ingredient suggestions"
+              hidden
+            ></ul>
+          </div>
+          <div
+            id="fridge-basket"
+            class="fridge-basket"
+            aria-label="Selected ingredients"
+          ></div>
+          <div class="fridge-staples-wrap">
+            <span class="fridge-staples-label">Quick add:</span>
+            <div id="fridge-staples" class="fridge-staples"></div>
+          </div>
+        </div>
+
+        <div id="az-panel" class="az-panel" hidden>
+          <div
+            id="az-letters"
+            class="az-letters"
+            aria-label="Browse recipes by first letter"
+          ></div>
+        </div>
+
+        <div
+          id="categories-grid"
+          class="categories-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+          hidden
+        ></div>
+
+        <p id="status" role="status"></p>
+        <div
+          id="cards"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9"
+        ></div>
+        <nav
+          id="pages"
+          aria-label="Recipe pages"
+          class="flex items-center justify-center gap-4"
+        ></nav>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap flex flex-wrap justify-between items-center gap-3">
+        <a class="brand" href="./">Daily Dish<span class="brand-dot">.</span></a
+        ><span
+          >Developed by
+          <a
+            href="https://github.com/manu-gitxen/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >manu-gitxen</a
+          >
+          |
+          <a
+            href="https://github.com/manu-gitxen/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >lowdevco</a
+          ></span
+        >
       </div>
-      <img class="feature-photo" src="assets/recipes/52771.jpg" alt="Penne tossed in tomato sauce with fresh basil">
-    </section>
-    <section id="recipes" aria-labelledby="section-title">
-      <div class="section-head flex flex-wrap items-center justify-between gap-3">
-        <h2 id="section-title">Recipe collection</h2>
-        <select id="cuisine" aria-label="Filter by cuisine"><option value="">All cuisines</option></select>
-      </div>
-      <div class="chips flex gap-2" id="filters" aria-label="Recipe categories"></div>
-      <p id="status" role="status"></p>
-      <div id="cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9"></div>
-      <nav id="pages" aria-label="Recipe pages" class="flex items-center justify-center gap-4"></nav>
-    </section>
-  </main>
-  <footer><div class="wrap flex flex-wrap justify-between items-center gap-3"><a class="brand" href="./">Daily Dish<span class="brand-dot">.</span></a><span>Recipes from <a href="https://www.themealdb.com/">TheMealDB</a> · <a href="https://github.com/manu-gitxen/Recipe-Finder">GitHub</a></span></div></footer>
-  <dialog id="detail" aria-labelledby="detail-title"><button id="close" class="circle" aria-label="Close recipe" autofocus>×</button><div id="detail-body"></div></dialog>
-</body>
+    </footer>
+    <dialog id="detail" aria-labelledby="detail-title">
+      <button
+        type="button"
+        id="close"
+        class="circle"
+        aria-label="Close recipe"
+        autofocus
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3.5 3.5l9 9M12.5 3.5l-9 9"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+      <div id="detail-body"></div>
+    </dialog>
+  </body>
 </html>
