@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  },
+  "scripts": {
+    "build": "tailwindcss -i ./assets/style/source.css -o ./assets/style/style.css --minify"
+  },
+  "name": "daily-dish",
+  "private": true
+}
